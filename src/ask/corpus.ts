@@ -1,6 +1,6 @@
 import { chunkItem } from './chunk.ts';
-import type { Chunk, Source } from './corpus.types.ts';
-import { type Flag, scanItem } from './scan.ts';
+import type { Chunk, Scope, Source } from './corpus.types.ts';
+import { type Flag, fingerprintOf, scanItem } from './scan.ts';
 import { cleared, documents, repos } from './sources/sources.constants.ts';
 import {
   type Context,
@@ -9,7 +9,8 @@ import {
   pullsSource,
 } from './sources/sources.ts';
 
-type Flagged = { key: string; flags: Flag[] };
+/* The fingerprint is what a clearance in sources.constants.ts is pinned to. */
+type Flagged = { key: string; flags: Flag[]; fingerprint: string };
 
 type Report = {
   key: string;
@@ -29,8 +30,15 @@ type Corpus = {
 /* Sources are read one after another rather than all at once. There are
    seven, nothing is waiting on the result, and the machine this runs on is
    sized for one thing at a time. */
-const readSources = async (context: Context): Promise<Source[]> => {
+const readSources = async (
+  context: Context,
+  scope: Scope,
+): Promise<Source[]> => {
   const sources: Source[] = [await cvSource(context)];
+
+  /* A CMS publish only changes the CV, so the run it triggers reads nothing
+     else: one page fetch rather than seven sources. */
+  if (scope === 'cv') return sources;
 
   for (const repo of repos) {
     for (const path of documents)
@@ -42,10 +50,13 @@ const readSources = async (context: Context): Promise<Source[]> => {
   return sources;
 };
 
-/* Everything from sources to chunks, with no writes anywhere: the index
-   store in phase 2 decides what to upsert and delete from this result. */
-const buildCorpus = async (context: Context): Promise<Corpus> => {
-  const sources = await readSources(context);
+/* Everything from sources to chunks, with no writes anywhere: sync.ts
+   decides what to upsert and delete from this result. */
+const buildCorpus = async (
+  context: Context,
+  scope: Scope = 'all',
+): Promise<Corpus> => {
+  const sources = await readSources(context, scope);
   const flagged: Flagged[] = [];
   const chunks: Chunk[] = [];
   const reports: Report[] = sources.map((source) => {
@@ -62,10 +73,17 @@ const buildCorpus = async (context: Context): Promise<Corpus> => {
     const before = chunks.length;
 
     for (const item of source.items) {
-      const flags = item.key in cleared ? [] : scanItem(item);
+      const flags =
+        cleared[item.key]?.fingerprint === fingerprintOf(item)
+          ? []
+          : scanItem(item);
 
       if (flags.length > 0) {
-        flagged.push({ key: item.key, flags });
+        flagged.push({
+          key: item.key,
+          flags,
+          fingerprint: fingerprintOf(item),
+        });
         continue;
       }
 

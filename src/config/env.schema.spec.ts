@@ -9,6 +9,9 @@ const required = {
   RESEND_API_KEY: 'resend-key',
   CONTACT_FROM: 'contact@engaging.engineering',
   CONTACT_TO: 'hello@engaging.engineering',
+  UPSTASH_VECTOR_REST_URL: 'https://eu1-example-vector.upstash.io',
+  UPSTASH_VECTOR_REST_TOKEN: 'vector-token',
+  GITHUB_TOKEN: 'github_pat_test',
 };
 
 const setup =
@@ -54,6 +57,15 @@ describe('validate', () => {
 
   it('throws when a required credential is empty', () => {
     expect(setup({ RESEND_API_KEY: '' })).toThrow(/RESEND_API_KEY —/);
+  });
+
+  /* The ask index fails the deploy rather than the first nightly run. */
+  it.each([
+    'UPSTASH_VECTOR_REST_URL',
+    'UPSTASH_VECTOR_REST_TOKEN',
+    'GITHUB_TOKEN',
+  ])('throws when %s for the ask index is missing', (name) => {
+    expect(setup({ [name]: undefined })).toThrow(new RegExp(`${name} —`));
   });
 
   it('labels a root-level failure when the config is not an object', () => {

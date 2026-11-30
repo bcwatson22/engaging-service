@@ -39,9 +39,9 @@ console.table(
 );
 
 console.log(`\nFlagged for review (${corpus.flagged.length}), not indexed`);
-for (const { key, flags } of corpus.flagged)
+for (const { key, flags, fingerprint } of corpus.flagged)
   console.log(
-    `  ${key}: ${flags.map(({ kind, match }) => `${kind} "${match}"`).join(', ')}`,
+    `  ${key}: ${flags.map(({ kind, match }) => `${kind} "${match}"`).join(', ')}\n    fingerprint ${fingerprint}`,
   );
 
 const sizes = corpus.chunks
