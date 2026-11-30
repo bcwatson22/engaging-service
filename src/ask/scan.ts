@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import type { Item } from './corpus.types.ts';
 
 /* A last look at every PR and document before it is indexed, for anything
@@ -87,12 +89,22 @@ const scanText = (text: string): Flag[] => [
   })),
 ];
 
-const scanItem = (item: Item): Flag[] => {
-  if (item.kind === 'pr') return scanText(`${item.title}\n${item.body}`);
-  if (item.kind === 'doc') return scanText(item.markdown);
+/* The text the scan reads for an item, or nothing for the CV. */
+const scannedText = (item: Item): string => {
+  if (item.kind === 'pr') return `${item.title}\n${item.body}`;
+  if (item.kind === 'doc') return item.markdown;
 
-  return [];
+  return '';
 };
 
-export { scanItem, scanText };
+const scanItem = (item: Item): Flag[] => scanText(scannedText(item));
+
+/* What a clearance in sources.constants.ts is pinned to. Billy clears an item
+   as he read it, so an edit afterwards (a PR description rewritten, a README
+   section added) changes this and puts the item back through the scan,
+   rather than a clearance by key alone exempting it for good. */
+const fingerprintOf = (item: Item): string =>
+  createHash('sha256').update(scannedText(item)).digest('hex');
+
+export { fingerprintOf, scanItem, scanText };
 export type { Flag, Kind };

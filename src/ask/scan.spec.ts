@@ -1,5 +1,5 @@
 import type { CvItem, DocItem, PullItem } from './corpus.types.ts';
-import { scanItem, scanText } from './scan.ts';
+import { fingerprintOf, scanItem, scanText } from './scan.ts';
 
 const pull = (
   body: string,
@@ -139,5 +139,39 @@ describe('scanItem', () => {
     };
 
     expect(scanItem(cv)).toEqual([]);
+  });
+});
+
+describe('fingerprintOf', () => {
+  it('is stable for the same text', () => {
+    expect(fingerprintOf(pull('Adds it.'))).toBe(
+      fingerprintOf(pull('Adds it.')),
+    );
+  });
+
+  it('changes when a pull request body is edited', () => {
+    expect(fingerprintOf(pull('Adds it.'))).not.toBe(
+      fingerprintOf(pull('Adds it, and more.')),
+    );
+  });
+
+  it('changes when a pull request title is edited', () => {
+    expect(fingerprintOf(pull('Adds it.', 'feat: one'))).not.toBe(
+      fingerprintOf(pull('Adds it.', 'feat: two')),
+    );
+  });
+
+  it('covers a document by its markdown', () => {
+    const doc = (markdown: string): DocItem => ({
+      kind: 'doc',
+      key: 'doc:engaging/README.md',
+      repo: 'engaging',
+      path: 'README.md',
+      markdown,
+      url: 'https://github.com/bcwatson22/engaging/blob/main/README.md',
+      fetchedAt: '2026-11-30T10:00:00.000Z',
+    });
+
+    expect(fingerprintOf(doc('# A'))).not.toBe(fingerprintOf(doc('# B')));
   });
 });

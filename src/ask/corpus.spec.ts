@@ -4,14 +4,28 @@ import { buildCorpus } from './corpus.ts';
 import type { Fetch } from './sources/github.ts';
 import type { Context } from './sources/sources.ts';
 
-/* One PR cleared by Billy, so the clearing path is exercised without editing
-   the real (empty) list. */
-vi.mock('./sources/sources.constants.ts', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('./sources/sources.constants.ts')>()),
-  cleared: {
-    'pr:engaging-service#3': 'Names the plan file only; nothing in it.',
-  },
-}));
+/* One PR cleared by Billy, pinned to the text he read, so the clearing path
+   is exercised without depending on the real list. Built inside the factory
+   because vi.mock is hoisted above everything else in the file. */
+vi.mock('./sources/sources.constants.ts', async (importOriginal) => {
+  const { createHash } = await import('node:crypto');
+  const read =
+    'feat: change 3\nThis follows `.claude/plans/ask-my-work.md` closely.';
+
+  return {
+    ...(await importOriginal<
+      typeof import('./sources/sources.constants.ts')
+    >()),
+    cleared: {
+      'pr:engaging-service#3': {
+        fingerprint: createHash('sha256').update(read).digest('hex'),
+        reason: 'Names the plan file in passing; nothing in it.',
+      },
+    },
+  };
+});
+
+const clearedBody = 'This follows `.claude/plans/ask-my-work.md` closely.';
 
 const captured = readFileSync('src/ask/fixtures/cv.html', 'utf8');
 
@@ -24,8 +38,9 @@ const pull = (number: number, body: string) => ({
   html_url: `https://github.com/bcwatson22/engaging/pull/${number}`,
 });
 
-/* Answers like the live sources, by URL. */
-const route = (url: string): Response => {
+/* Answers like the live sources, by URL. `edited` is the cleared PR's body
+   as GitHub now returns it. */
+const route = (url: string, edited: string): Response => {
   if (url === 'https://www.engaging.engineering/cv')
     return new Response(captured);
   if (url.endsWith('/contents/README.md'))
@@ -35,7 +50,7 @@ const route = (url: string): Response => {
   if (url.includes('/engaging-service/pulls'))
     return new Response(
       JSON.stringify([
-        pull(3, 'Plan: `.claude/plans/ask-my-work.md`.'),
+        pull(3, edited),
         pull(2, 'Ask jane@example.com about it.'),
       ]),
     );
@@ -43,10 +58,10 @@ const route = (url: string): Response => {
   return new Response(JSON.stringify([pull(1, 'Why it changed.')]));
 };
 
-const setup = () => {
+const setup = ({ edited = clearedBody } = {}) => {
   const fetchFn = vi
     .fn<Fetch>()
-    .mockImplementation(async (input) => route(String(input)));
+    .mockImplementation(async (input) => route(String(input), edited));
   const context: Context = {
     fetch: fetchFn,
     token: 'github_pat_test',
@@ -130,13 +145,14 @@ describe('buildCorpus', () => {
         {
           key: 'pr:engaging-service#2',
           flags: [{ kind: 'email', match: 'jane@example.com' }],
+          fingerprint: expect.stringMatching(/^[a-f0-9]{64}$/),
         },
       ],
       indexed: false,
     });
   });
 
-  it('indexes an item Billy has cleared without scanning it again', async () => {
+  it('indexes an item Billy has cleared', async () => {
     const { context } = setup();
 
     const { chunks } = await buildCorpus(context);
@@ -144,6 +160,29 @@ describe('buildCorpus', () => {
     expect(chunks.map(({ sourceKey }) => sourceKey)).toContain(
       'pr:engaging-service#3',
     );
+  });
+
+  /* A clearance covers the text Billy read, not whatever the PR says later. */
+  it('scans a cleared item again once its text has changed', async () => {
+    const { context } = setup({
+      edited: `${clearedBody}\n\nAlso, ask jane@example.com.`,
+    });
+
+    const { flagged } = await buildCorpus(context);
+
+    expect(flagged.map(({ key }) => key)).toContain('pr:engaging-service#3');
+  });
+
+  /* A CMS publish only changes the CV. */
+  it('reads only the CV when asked to', async () => {
+    const { context, fetchFn } = setup();
+
+    const { sources } = await buildCorpus(context, 'cv');
+
+    expect({
+      sources: sources.map(({ key }) => key),
+      fetches: fetchFn.mock.calls.length,
+    }).toEqual({ sources: ['cv'], fetches: 1 });
   });
 
   it('reads the sources one after another', async () => {

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 
+import { AskModule } from './ask/ask.module.ts';
 import { validate } from './config/env.schema';
 import { ContactModule } from './contact/contact.module';
 import { HealthModule } from './health/health.module';
@@ -21,6 +22,7 @@ import { WebhooksModule } from './webhooks/webhooks.module';
        container never fires. */
     ScheduleModule.forRoot(),
     RedisModule,
+    AskModule,
     ContactModule,
     HealthModule,
     IntegrityModule,

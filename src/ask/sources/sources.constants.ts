@@ -42,9 +42,28 @@ const authors: Readonly<Record<string, Author>> = {
    and why. */
 const excludedTitles: readonly RegExp[] = [/^chore: bump dependencies for /];
 
-/* Items the scan flagged that Billy has read and cleared, keyed by item key,
-   with his reason. Empty until he has reviewed the first scan report. */
-const cleared: Readonly<Record<string, string>> = {};
+type Clearance = { fingerprint: string; reason: string };
+
+/* Items the scan flagged that Billy has read and cleared, keyed by item key.
+   Each is pinned to the fingerprint of the text he read (fingerprintOf in
+   ../scan.ts), so an edit afterwards puts the item back through the scan. To
+   clear a new one, run `pnpm ask:corpus`, which prints the fingerprint of
+   everything it holds back. */
+const cleared: Readonly<Record<string, Clearance>> = {
+  'pr:engaging#122': {
+    fingerprint:
+      '20f2fa8de7b709bbde4999565c5d55db17bf24e29ec70e10d2ffddac36041a2d',
+    reason:
+      'Names Havas Lynx only inside an example role id, which the CV already shows. Cleared by Billy, 2026-11-30.',
+  },
+  'pr:engaging-service#52': {
+    fingerprint:
+      '54787c755fc800bff90cddc481dededbe51d6c324de80e7bc0fee168aca3ef92',
+    reason:
+      'Mentions .claude/plans/ only to describe the rule that drops plan lines; names no plan. Cleared by Billy, 2026-11-30.',
+  },
+};
 
 export { authors, cleared, cvPath, documents, excludedTitles, owner, repos };
+export type { Clearance };
 export type { Repo };

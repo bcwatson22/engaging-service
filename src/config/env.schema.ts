@@ -37,6 +37,19 @@ const envSchema = z.object({
      send. */
   CONTACT_FROM: z.email(),
   CONTACT_TO: z.email(),
+
+  /* The Upstash Vector index the ask box searches. A separate product from
+     the Redis behind REDIS_URL, with its own URL and token. This token can
+     write: the service keeps the index in step with its sources. The eval
+     in CI has a read-only one of its own. */
+  UPSTASH_VECTOR_REST_URL: z.url(),
+  UPSTASH_VECTOR_REST_TOKEN: z.string().min(1),
+
+  /* Read-only access to public repos, for the ask index's README and PR
+     sources. The repos are public; the token only buys a rate limit of the
+     service's own, since unauthenticated calls share 60 an hour per IP with
+     whatever else leaves Fly from the same address. */
+  GITHUB_TOKEN: z.string().min(1),
 });
 
 type Env = z.infer<typeof envSchema>;

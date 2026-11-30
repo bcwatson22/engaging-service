@@ -68,6 +68,9 @@ type CvItem = {
 
 type Item = PullItem | DocItem | CvItem;
 
+/* How much a run reads: everything, or only the CV after a CMS publish. */
+type Scope = 'all' | 'cv';
+
 /* One fetch unit, and the id prefix every chunk it produces starts with.
    Phase 2 deletes stale chunks by that prefix, and only for a source that was
    read successfully: a failure is never mistaken for an empty source, or a
@@ -99,5 +102,6 @@ export type {
   PullItem,
   Qualification,
   Role,
+  Scope,
   Source,
 };
