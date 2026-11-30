@@ -33,14 +33,25 @@ const linkFor = (page: number, last: number): string | undefined => {
     : `<${pageUrl(page - 1)}>; rel="prev", <${pageUrl(1)}>; rel="first"`;
 };
 
+/* Answers like GitHub, by URL: a file from the contents API, or the next page
+   of closed PRs. */
 const setup = ({
+  file = '# Engaging Service',
   pages = [[pull(2), pull(1)]],
   status = 200,
   endless = false,
-}: { pages?: GitHubPull[][]; status?: number; endless?: boolean } = {}) => {
+}: {
+  file?: string;
+  pages?: GitHubPull[][];
+  status?: number;
+  endless?: boolean;
+} = {}) => {
   let served = 0;
 
-  const fetchFn = vi.fn<Fetch>().mockImplementation(async () => {
+  const fetchFn = vi.fn<Fetch>().mockImplementation(async (input) => {
+    if (String(input).includes('/contents/'))
+      return new Response(status === 200 ? file : 'Not Found', { status });
+
     served += 1;
 
     const link = endless
@@ -58,9 +69,7 @@ const setup = ({
 
 describe('fetchRepoFile', () => {
   it('asks for the file raw, with the token', async () => {
-    const fetchFn = vi
-      .fn<Fetch>()
-      .mockResolvedValue(new Response('# Engaging Service'));
+    const { fetchFn } = setup();
 
     await fetchRepoFile(fetchFn, token, 'engaging-service', 'README.md');
 
@@ -80,9 +89,7 @@ describe('fetchRepoFile', () => {
   });
 
   it('returns the file', async () => {
-    const fetchFn = vi
-      .fn<Fetch>()
-      .mockResolvedValue(new Response('# Engaging Service'));
+    const { fetchFn } = setup();
 
     await expect(
       fetchRepoFile(fetchFn, token, 'engaging-service', 'README.md'),
@@ -90,9 +97,7 @@ describe('fetchRepoFile', () => {
   });
 
   it('throws when GitHub refuses', async () => {
-    const fetchFn = vi
-      .fn<Fetch>()
-      .mockResolvedValue(new Response('Not Found', { status: 404 }));
+    const { fetchFn } = setup({ status: 404 });
 
     await expect(
       fetchRepoFile(fetchFn, token, 'engaging-service', 'CLAUDE.md'),
