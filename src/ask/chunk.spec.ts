@@ -2,8 +2,11 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 import {
+  type ChunkOptions,
   chunkItem,
   chunkerVersion,
+  defaultChunkOptions,
+  groupsOf,
   hashOf,
   maxChars,
   roleKey,
@@ -330,5 +333,90 @@ describe('hashOf', () => {
 
   it('gives the same chunks for the same input on every run', () => {
     expect(chunkItem(pull())).toEqual(chunkItem(pull()));
+  });
+});
+
+describe('chunkItem with other options', () => {
+  const options = (overrides: Partial<ChunkOptions>): ChunkOptions => ({
+    ...defaultChunkOptions,
+    ...overrides,
+  });
+
+  it('cuts at the size it is given', () => {
+    const body = Array.from({ length: 12 }, () => paragraph(20)).join('\n\n');
+
+    for (const { text } of chunkItem(
+      pull({ body }),
+      options({ maxChars: 600 }),
+    ))
+      expect(text.length).toBeLessThanOrEqual(600);
+  });
+
+  it('splits a CV role into groups of bullets, each under the role header', () => {
+    const bullets = ['One', 'Two', 'Three', 'Four', 'Five'];
+    const chunks = chunkItem(
+      cv({ roles: [role({ bullets })] }),
+      options({ cvBullets: 3 }),
+    ).filter(({ sourceKey }) => sourceKey.startsWith('cv:pets-at-home'));
+
+    expect(chunks.map(({ id, text }) => ({ id, text }))).toEqual([
+      {
+        id: 'cv:pets-at-home/principal-product-engineer-2024-10:0',
+        text: 'Billy Watson, CV: Principal Product Engineer at Pets at Home (Handforth)\n\nOctober 2024 - October 2026, Contract\n\n- One\n- Two\n- Three',
+      },
+      {
+        id: 'cv:pets-at-home/principal-product-engineer-2024-10:1',
+        text: 'Billy Watson, CV: Principal Product Engineer at Pets at Home (Handforth)\n\nOctober 2024 - October 2026, Contract\n\n- Four\n- Five',
+      },
+    ]);
+  });
+
+  it('strips HTML from a README section, keeping its words', () => {
+    expect(
+      chunkItem(
+        doc({
+          markdown:
+            '## NestJS\n\n<table><tr><td><img src="nest.svg" alt="" /></td><td>NestJS runs the <code>/contact</code> route.</td></tr></table>',
+        }),
+        options({ stripHtml: true }),
+      )[0].text,
+    ).toBe(
+      'README.md in engaging-service > NestJS\n\nNestJS runs the /contact route.',
+    );
+  });
+
+  it('makes no chunk for a section that was only markup', () => {
+    expect(
+      chunkItem(
+        doc({
+          markdown: '## Badges\n\n<p align="center"><img src="a.svg" /></p>',
+        }),
+        options({ stripHtml: true }),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('groupsOf', () => {
+  const bullets = (count: number) =>
+    Array.from({ length: count }, (_, index) => `Bullet ${index + 1}`);
+
+  it('keeps every bullet together when there is no group size', () => {
+    expect(groupsOf(bullets(7), null)).toHaveLength(1);
+  });
+
+  it('keeps a role that already fits in one group', () => {
+    expect(groupsOf(bullets(3), 3)).toEqual([bullets(3)]);
+  });
+
+  /* 3, 2, 2 rather than 3, 3, 1, so no chunk is a lone bullet. */
+  it('spreads the bullets evenly across the groups', () => {
+    expect(groupsOf(bullets(7), 3).map((group) => group.length)).toEqual([
+      3, 2, 2,
+    ]);
+  });
+
+  it('keeps every bullet, in order', () => {
+    expect(groupsOf(bullets(7), 3).flat()).toEqual(bullets(7));
   });
 });

@@ -1,4 +1,4 @@
-import { chunkItem } from './chunk.ts';
+import { type ChunkOptions, chunkItem, defaultChunkOptions } from './chunk.ts';
 import type { Chunk, Scope, Source } from './corpus.types.ts';
 import { type Flag, fingerprintOf, scanItem } from './scan.ts';
 import { cleared, documents, repos } from './sources/sources.constants.ts';
@@ -55,6 +55,7 @@ const readSources = async (
 const buildCorpus = async (
   context: Context,
   scope: Scope = 'all',
+  chunking: ChunkOptions = defaultChunkOptions,
 ): Promise<Corpus> => {
   const sources = await readSources(context, scope);
   const flagged: Flagged[] = [];
@@ -87,7 +88,7 @@ const buildCorpus = async (
         continue;
       }
 
-      chunks.push(...chunkItem(item));
+      chunks.push(...chunkItem(item, chunking));
     }
 
     return {
