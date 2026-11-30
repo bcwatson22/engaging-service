@@ -14,6 +14,7 @@
       "legacyDecorator": true,
       "decoratorMetadata": true
     },
-    "baseUrl": "./"
+    "baseUrl": "./",
+    "rewriteRelativeImportExtensions": true
   }
 }

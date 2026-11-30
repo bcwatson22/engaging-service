@@ -19,6 +19,14 @@
     "noEmit": true,
     // scripts/ runs under plain Node, which needs the .ts extension on a
     // relative import. Allowed because nothing here is emitted by tsc.
+    //
+    // src/ask/ uses .ts extensions too, because scripts/ask-corpus.ts runs its
+    // whole pipeline under plain Node, and a single extensionless import
+    // anywhere in that graph fails there. The build still works because .swcrc
+    // sets rewriteRelativeImportExtensions, so dist/ requires ./chunk.js, not
+    // ./chunk.ts. The rest of src/ stays extensionless; the rewrite leaves
+    // those imports alone. check:scripts loads the pipeline under plain Node,
+    // so a missing extension fails CI rather than the script.
     "allowImportingTsExtensions": true,
     "incremental": true,
     "types": ["node", "vitest/globals"]
