@@ -3,5 +3,5 @@
   "printWidth": 80,
   "singleQuote": true,
   "sortImports": true,
-  "ignorePatterns": ["dist/**", "coverage/**"]
+  "ignorePatterns": ["dist/**", "coverage/**", "src/**/fixtures/**"]
 }
