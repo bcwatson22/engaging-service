@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { cleanMarkdown, sectionsOf } from './markdown.ts';
+import { cleanMarkdown, sectionsOf, withoutHtml } from './markdown.ts';
 
 const readme = readFileSync('src/ask/fixtures/README.md', 'utf8');
 
@@ -90,5 +90,25 @@ describe('cleanMarkdown', () => {
 
   it('leaves ordinary links alone', () => {
     expect(cleanMarkdown('[docs](https://x)')).toBe('[docs](https://x)');
+  });
+});
+
+describe('withoutHtml', () => {
+  it('drops tags and keeps the words inside them', () => {
+    expect(withoutHtml('<td>Uses <code>fetch</code> here.</td>')).toBe(
+      'Uses fetch here.',
+    );
+  });
+
+  it('closes up the gaps the tags leave', () => {
+    expect(
+      withoutHtml('<table>\n  <tr>\n\n\n<td>Text</td>\n</tr>\n</table>'),
+    ).toBe('Text');
+  });
+
+  it('leaves markdown alone', () => {
+    expect(withoutHtml('## Stack\n\n- Next\n- Node')).toBe(
+      '## Stack\n\n- Next\n- Node',
+    );
   });
 });

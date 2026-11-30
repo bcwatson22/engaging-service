@@ -72,5 +72,16 @@ const sectionsOf = (markdown: string): Section[] => {
   return sections;
 };
 
-export { cleanMarkdown, sectionsOf };
+/* For the stripHtml experiment (see ChunkOptions in chunk.ts). Tags go and
+   the text inside them stays: an <img> or a <table> carries no words, a <td>
+   or a <code> does. The gaps they leave are then closed up. */
+const withoutHtml = (markdown: string): string =>
+  markdown
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ ?\n ?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+export { cleanMarkdown, sectionsOf, withoutHtml };
 export type { Section };

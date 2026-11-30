@@ -1,0 +1,71 @@
+name: Retrieval eval
+
+# Scores the ask index's retrieval against evals/ask/questions.json: where the
+# sources that answer each question came back. Dispatch only, never a gate on
+# a commit. It queries the live index, so every run costs Upstash operations
+# (one per question per mode, about 45 for the dev split in dense mode), and
+# a low score means "read it", not "you broke it".
+#
+# The token is the index's read-only one, so nothing this workflow runs can
+# change or empty the index. The script reads it from
+# UPSTASH_VECTOR_REST_TOKEN, the name the Upstash client expects.
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: >-
+          Which questions to score. dev by default. held-out is for a
+          configuration you mean to keep; scoring it for every tweak stops it
+          being held out.
+        required: false
+        default: dev
+        type: choice
+        options:
+          - dev
+          - held-out
+          - all
+      mode:
+        description: >-
+          dense is what retrieval uses. Empty scores all three modes, for
+          comparison.
+        required: false
+        default: dense
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-retrieval
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The scores go to the run summary as well as the log, so they can be
+      # read without opening the job.
+      - name: Score
+        env:
+          UPSTASH_VECTOR_REST_URL: ${{ vars.UPSTASH_VECTOR_REST_URL }}
+          UPSTASH_VECTOR_REST_TOKEN: ${{ secrets.UPSTASH_VECTOR_READONLY_TOKEN }}
+          SPLIT: ${{ inputs.split }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          pnpm --silent eval:retrieval --split "$SPLIT" ${MODE:+--mode "$MODE"} --show \
+            | tee "$RUNNER_TEMP/eval.txt"
+          {
+            echo '```'
+            cat "$RUNNER_TEMP/eval.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

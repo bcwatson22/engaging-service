@@ -16,9 +16,11 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check:scripts": "node --input-type=module -e \"await import('./src/dependencies/plan.ts'); await import('./src/ask/corpus.ts'); await import('./src/ask/sync.ts'); await import('./src/ask/vector-index.ts')\"",
+    "check:scripts": "node --input-type=module -e \"await import('./src/dependencies/plan.ts'); await import('./src/ask/corpus.ts'); await import('./src/ask/sync.ts'); await import('./src/ask/vector-index.ts'); await import('./src/ask/retrieve.ts'); await import('./src/ask/evaluate.ts'); await import('./src/ask/chunk.ts')\"",
     "ask:corpus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env scripts/ask-corpus.ts",
     "ask:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env scripts/ask-sync.ts",
+    "ask:experiment": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env scripts/ask-experiment.ts",
+    "eval:retrieval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env scripts/eval-retrieval.ts",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm check:scripts && pnpm coverage && pnpm build"
   },
   "dependencies": {

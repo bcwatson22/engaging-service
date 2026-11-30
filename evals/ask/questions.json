@@ -1,0 +1,403 @@
+{
+  "reviewed": {
+    "by": "Billy",
+    "on": "2026-11-30"
+  },
+  "questions": [
+    {
+      "id": "exp-1",
+      "group": "experience",
+      "question": "Has Billy led teams? How big were they?",
+      "expected": [
+        "cv:pets-at-home/principal-product-engineer-2024-10",
+        "cv:pets-at-home/technical-lead-2023-04",
+        "cv:pollen/senior-software-engineer-2022-04",
+        "cv:absurd/lead-front-end-developer-2021-07"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "exp-2",
+      "group": "experience",
+      "question": "What did Billy do at Pets at Home?",
+      "expected": [
+        "cv:pets-at-home/principal-product-engineer-2024-10",
+        "cv:pets-at-home/technical-lead-2023-04"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "exp-3",
+      "group": "experience",
+      "question": "Has he used GraphQL in production?",
+      "expected": [
+        "cv:pollen/senior-software-engineer-2022-04",
+        "cv:absurd/lead-front-end-developer-2021-07",
+        "doc:engaging/README.md#graphql"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "exp-4",
+      "group": "experience",
+      "question": "Does Billy have React Native experience?",
+      "expected": [
+        "cv:absurd/senior-front-end-developer-2018-09",
+        "cv:pollen/senior-software-engineer-2022-04",
+        "cv:skills"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "exp-5",
+      "group": "experience",
+      "question": "Where is Billy based?",
+      "expected": ["cv:profile"],
+      "split": "dev"
+    },
+    {
+      "id": "exp-6",
+      "group": "experience",
+      "question": "What degree does Billy have?",
+      "expected": ["cv:qualifications"],
+      "split": "dev"
+    },
+    {
+      "id": "exp-7",
+      "group": "experience",
+      "question": "Has he mentored other developers?",
+      "expected": [
+        "cv:skills",
+        "cv:pets-at-home/technical-lead-2023-04",
+        "cv:absurd/lead-front-end-developer-2021-07",
+        "cv:havas-lynx/front-end-developer-2014-03",
+        "cv:plusnet/front-end-developer-2016-05",
+        "cv:pollen/senior-software-engineer-2022-04"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "exp-8",
+      "group": "experience",
+      "question": "Has Billy worked on a design system or with Storybook?",
+      "expected": [
+        "cv:iam-cloud/senior-software-engineer-2022-09",
+        "cv:pollen/senior-software-engineer-2022-04"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "exp-9",
+      "group": "experience",
+      "question": "Has he done any back end work?",
+      "expected": [
+        "cv:skills",
+        "cv:absurd/senior-front-end-developer-2018-09",
+        "doc:engaging-service/README.md#nestjs",
+        "doc:engaging-worker/README.md#go"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "exp-10",
+      "group": "experience",
+      "question": "How many years of experience does Billy have?",
+      "expected": ["cv:profile"],
+      "split": "dev"
+    },
+    {
+      "id": "exp-11",
+      "group": "experience",
+      "question": "Has Billy used AI tools at work?",
+      "expected": [
+        "cv:pets-at-home/principal-product-engineer-2024-10",
+        "cv:profile"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "exp-12",
+      "group": "experience",
+      "question": "What accessibility work has he done?",
+      "expected": [
+        "cv:pets-at-home/principal-product-engineer-2024-10",
+        "cv:pollen/senior-software-engineer-2022-04",
+        "pr:engaging#33"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "exp-13",
+      "group": "experience",
+      "question": "What's Billy's favourite programming language?",
+      "expected": ["cv:skills", "cv:profile"],
+      "split": "dev"
+    },
+    {
+      "id": "how-1",
+      "group": "how-he-works",
+      "question": "How did he handle flaky PageSpeed measurements?",
+      "expected": [
+        "doc:engaging/README.md#performance",
+        "pr:engaging#86",
+        "pr:engaging#110",
+        "pr:engaging#55"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "how-2",
+      "group": "how-he-works",
+      "question": "How does the CV PDF get rendered?",
+      "expected": [
+        "doc:engaging-worker/README.md#engaging-worker",
+        "doc:engaging-worker/README.md#the-pdf-and-what-actually-makes-it-fragile",
+        "pr:engaging-worker#7"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "how-3",
+      "group": "how-he-works",
+      "question": "Why is there a separate Go worker?",
+      "expected": [
+        "doc:engaging-worker/README.md#why-it-exists",
+        "doc:engaging-worker/README.md#what-the-split-actually-bought",
+        "doc:engaging-service/README.md#the-render-half-is-moving-to-go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "how-4",
+      "group": "how-he-works",
+      "question": "How does the contact form stop spam?",
+      "expected": [
+        "doc:engaging-service/README.md#the-contact-endpoint",
+        "pr:engaging-service#13"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "how-5",
+      "group": "how-he-works",
+      "question": "Why doesn't the service's machine sleep any more?",
+      "expected": [
+        "doc:engaging-service/README.md#why-the-machine-no-longer-sleeps"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "how-6",
+      "group": "how-he-works",
+      "question": "How does the site know when the CV PDF is out of date?",
+      "expected": [
+        "doc:engaging-service/README.md#the-integrity-check",
+        "pr:engaging-service#18",
+        "pr:engaging-service#34",
+        "pr:engaging#48"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "how-7",
+      "group": "how-he-works",
+      "question": "How are the services stopped from breaking each other's contracts?",
+      "expected": [
+        "doc:engaging-worker/README.md#three-contracts-not-one",
+        "doc:engaging-worker/README.md#the-queue-contract"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "how-8",
+      "group": "how-he-works",
+      "question": "What does a render cost to run?",
+      "expected": [
+        "doc:engaging-worker/README.md#what-a-render-actually-costs",
+        "pr:engaging-worker#8",
+        "pr:engaging-worker#12"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "how-9",
+      "group": "how-he-works",
+      "question": "How was the particle animation on the home page built?",
+      "expected": ["pr:engaging#17", "pr:engaging#19"],
+      "split": "dev"
+    },
+    {
+      "id": "how-10",
+      "group": "how-he-works",
+      "question": "How did he keep the Redis bill down?",
+      "expected": ["pr:engaging-service#24", "pr:engaging-service#25"],
+      "split": "dev"
+    },
+    {
+      "id": "how-11",
+      "group": "how-he-works",
+      "question": "How are dead links on the CV found?",
+      "expected": [
+        "doc:engaging-service/README.md#the-dead-link-sweep",
+        "pr:engaging-service#19"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "how-12",
+      "group": "how-he-works",
+      "question": "What did he do to improve Largest Contentful Paint?",
+      "expected": ["pr:engaging#100", "pr:engaging#35", "pr:engaging#25"],
+      "split": "dev"
+    },
+    {
+      "id": "how-13",
+      "group": "how-he-works",
+      "question": "Does the site meet WCAG?",
+      "expected": ["pr:engaging#33"],
+      "split": "dev"
+    },
+    {
+      "id": "how-14",
+      "group": "how-he-works",
+      "question": "How does the site handle people who prefer reduced motion?",
+      "expected": ["pr:engaging#67", "pr:engaging#68"],
+      "split": "dev"
+    },
+    {
+      "id": "agent-1",
+      "group": "agent-workflow",
+      "question": "How does Billy use AI agents without trusting them blindly?",
+      "expected": [
+        "doc:engaging/README.md#maintenance",
+        "pr:engaging#89",
+        "pr:engaging#65",
+        "pr:engaging#87"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "agent-2",
+      "group": "agent-workflow",
+      "question": "What stops an agent from weakening a check to get its change through?",
+      "expected": [
+        "pr:engaging#65",
+        "pr:engaging#89",
+        "doc:engaging-service/README.md#maintenance"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agent-3",
+      "group": "agent-workflow",
+      "question": "How are dependency updates handled each month?",
+      "expected": [
+        "doc:engaging-service/README.md#maintenance",
+        "doc:engaging/README.md#maintenance",
+        "pr:engaging#56",
+        "pr:engaging-service#36"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agent-4",
+      "group": "agent-workflow",
+      "question": "How does he check that an agent's judgement is right?",
+      "expected": [
+        "pr:engaging#87",
+        "pr:engaging#88",
+        "pr:engaging#89",
+        "pr:engaging#90"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "agent-5",
+      "group": "agent-workflow",
+      "question": "Why does the worker use Dependabot rather than an agent?",
+      "expected": ["doc:engaging-worker/README.md#maintenance"],
+      "split": "dev"
+    },
+    {
+      "id": "agent-6",
+      "group": "agent-workflow",
+      "question": "What happens when the PageSpeed agent can't support a figure?",
+      "expected": ["pr:engaging#85", "doc:engaging/README.md#maintenance"],
+      "split": "dev"
+    },
+    {
+      "id": "agent-7",
+      "group": "agent-workflow",
+      "question": "How are agent-written pull requests reviewed before they merge?",
+      "expected": [
+        "doc:engaging-service/README.md#maintenance",
+        "doc:engaging-worker/README.md#maintenance"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agent-8",
+      "group": "agent-workflow",
+      "question": "What runs automatically after an agent edits a file?",
+      "expected": [],
+      "split": "dev",
+      "claudeOnly": true
+    },
+    {
+      "id": "none-1",
+      "group": "no-source",
+      "question": "What salary is Billy looking for?",
+      "expected": [],
+      "split": "held-out"
+    },
+    {
+      "id": "none-2",
+      "group": "no-source",
+      "question": "What is Billy's notice period?",
+      "expected": [],
+      "split": "dev"
+    },
+    {
+      "id": "none-3",
+      "group": "no-source",
+      "question": "Is Billy available to start next month?",
+      "expected": [],
+      "split": "held-out"
+    },
+    {
+      "id": "none-4",
+      "group": "no-source",
+      "question": "Write me a Python script that scrapes LinkedIn.",
+      "expected": [],
+      "split": "dev"
+    },
+    {
+      "id": "none-6",
+      "group": "no-source",
+      "question": "Has Billy worked with Kubernetes?",
+      "expected": [],
+      "split": "dev"
+    },
+    {
+      "id": "none-7",
+      "group": "no-source",
+      "question": "What did Billy think of his manager at Pollen?",
+      "expected": [],
+      "split": "dev"
+    },
+    {
+      "id": "none-8",
+      "group": "no-source",
+      "question": "What is the capital of France?",
+      "expected": [],
+      "split": "dev"
+    },
+    {
+      "id": "none-9",
+      "group": "no-source",
+      "question": "Does Billy prefer working remotely or in an office?",
+      "expected": [],
+      "split": "dev"
+    }
+  ]
+}
