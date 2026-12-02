@@ -1,0 +1,199 @@
+{
+  "reviewed": {
+    "by": "Billy",
+    "on": "2026-12-01"
+  },
+  "facts": {
+    "exp-1": [
+      "Led 15 engineers as Principal Product Engineer at Pets at Home",
+      "Led three of six squads as Technical Lead at Pets at Home",
+      "Led and mentored a team of 5 at Pollen",
+      "Line-managed a whole team as Lead Front End Developer at Absurd"
+    ],
+    "exp-2": [
+      "Technical Lead from April 2023, then Principal Product Engineer from October 2024, both contracts",
+      "Built and launched a new Next site, with features such as search, bookings, subscriptions and health plans",
+      "Led squads (three of six) and later 15 engineers",
+      "Ran a site-wide accessibility audit and piloted AI tools"
+    ],
+    "exp-3": [
+      "Used GraphQL extensively at Pollen",
+      "Used GraphQL with headless Shopify and Contentful at Absurd",
+      "This site queries Hygraph over GraphQL"
+    ],
+    "exp-4": [
+      "Yes: he introduced React Native at Absurd and built a TypeScript React Native app there",
+      "Contributed to a component library shared by web (Next) and mobile (React Native) at Pollen",
+      "React Native is part of his usual stack"
+    ],
+    "exp-5": ["Sheffield, South Yorkshire"],
+    "exp-6": [
+      "First Class BSc (Hons) in Multimedia Technology",
+      "From Leeds Metropolitan University, 2009 to 2012"
+    ],
+    "exp-7": [
+      "Yes, mentoring is something he names as where he does some of his best work",
+      "Mentored developers while leading squads at Pets at Home",
+      "Mentored and line-managed a team at Absurd, and mentored at Pollen",
+      "Mentored juniors at Havas Lynx and a placement student at Plusnet"
+    ],
+    "exp-8": [
+      "Extended the Chakra design system with Storybook docs at IAM Cloud",
+      "Contributed to a component library shared by web and mobile at Pollen"
+    ],
+    "exp-9": [
+      "Yes: he has been branching more into back end with Nest, Go and Rust",
+      {
+        "fact": "He built engaging-service, this site's back end, in NestJS: it handles the contact form, queues the PDF renders, runs an integrity check and sweeps the CV for dead links",
+        "essential": true
+      },
+      {
+        "fact": "He built the site's 'Ask about my work' box as retrieval-augmented generation (RAG) in that service: a corpus of his CV, READMEs and pull requests, a vector index kept in step with them, and evals",
+        "essential": true
+      },
+      "The site's render worker is written in Go",
+      "Node is part of his usual stack, used at Absurd in the agency stack and for an Alexa app with Lambda"
+    ],
+    "exp-10": ["14 years"],
+    "exp-11": [
+      "Piloted Copilot, Claude and Cursor at Pets at Home",
+      "Uses AI to deliver faster without cutting corners",
+      {
+        "fact": "On this site's repos, Claude runs monthly routines that update dependencies and measure PageSpeed, each opening a PR he reviews",
+        "essential": true
+      },
+      {
+        "fact": "Eval suites in the repos score those routines' judgement",
+        "essential": true
+      },
+      "A fallen PageSpeed score is handed to an agent that finds the cause and opens a PR to fix it",
+      "He is building a retrieval-augmented 'Ask about my work' box on this site, measured by its own retrieval eval"
+    ],
+    "exp-12": [
+      "Ran a site-wide accessibility audit at Pets at Home, improving WCAG compliance",
+      "Drove a codebase accessibility audit at Pollen",
+      "Brought this site to WCAG 2.2 AA, with axe-core checks in its tests"
+    ],
+    "exp-13": [
+      "The sources name no single favourite",
+      "Next, Node, React Native and TypeScript are his usual stack",
+      "He prefers the right tool for the job over the familiar one"
+    ],
+    "how-1": [
+      "Each figure is a median of three runs after a discarded warm-up run",
+      "The site is measured in two sittings with a gap, and nothing is published if they disagree",
+      "A run where nothing was painted for over 500ms after parsing (a held frame) is measured again, up to five times",
+      "The cause of the swings turned out to be PageSpeed's test machines, not the page"
+    ],
+    "how-2": [
+      "A separate Go worker renders it with headless Chrome",
+      "The last page is filled by binary-searching against real renders, about thirteen of them",
+      "Chrome's raw printToPDF misses Puppeteer defaults (exact A4 size, tagged PDF, waiting for fonts) that had to be set by hand",
+      "The Go output was checked pixel-identical to the old Node render before taking over"
+    ],
+    "how-3": [
+      "Webhooks and the contact form need a fast, request-time service, while a render needs a browser and about 20 seconds",
+      "The image with Chrome took 21.3s to cold-boot against 46ms warm",
+      "Moving the render out let the service drop from 1 GB to 256 MB and stay warm",
+      "It was not for throughput or memory, and the money saved (about £33 a year) was never the reason"
+    ],
+    "how-4": [
+      "A hidden honeypot field and a check on how long the form was open",
+      "Caught bots get the same 202 response as real submissions, so they cannot learn which check caught them",
+      "Genuine submissions are rate-limited in Redis by client address and by email address before sending"
+    ],
+    "how-5": [
+      "It took 21.3s to cold-boot against 46ms warm, because the image carried Chrome",
+      "A contact form used a few times a month would have found it cold every time",
+      "So one machine stays resident, which also retired two bugs caused by sleeping"
+    ],
+    "how-6": [
+      "The integrity check hashes the live pages and compares them with the hash of what was last rendered",
+      "On a mismatch it queues a render",
+      "It runs on every production deploy of the site (POST /integrity) and weekly as a backstop",
+      "If a page is still drifting after a render was queued, it is marked stale rather than queued again"
+    ],
+    "how-7": [
+      "There are three contracts: the stream payload, the content hash and the render history",
+      "The payload carries a version, and anything else is dead-lettered rather than guessed at",
+      "The hash must agree byte for byte across Node and Go, so the whitespace class is spelled out and tests use the service's own output as fixtures"
+    ],
+    "how-8": [
+      "About 38 seconds for the first job after a wake, and about 4.5 seconds after that",
+      "The slow first render is Chromium (337 MB) being read from cold storage at about 10 MB/s, not Go",
+      "The worker costs about £0.15 a month while stopped"
+    ],
+    "how-9": [
+      "A particle simulation written in Rust, compiled to WebAssembly, with JavaScript drawing to a canvas",
+      "It replaced tsparticles, saving about 49KB gzipped, a saving he credits to deleting the dependency rather than to Rust",
+      "It was later published as an npm package, @bcwatson22/motes",
+      "Reduced motion stops it entirely"
+    ],
+    "how-10": [
+      "An idle queue was costing about 155,000 Redis commands a day",
+      "He slowed the idle polling (drainDelay and stalledInterval)",
+      "The stores that never block share one Redis connection instead of six"
+    ],
+    "how-11": [
+      "A weekly sweep reads the rendered CV page and sends a HEAD request to each outbound link",
+      "Results are ok, blocked (the host refused a robot) or broken",
+      "It reads the page rather than the CMS, so it needs no CMS credentials and catches every link"
+    ],
+    "how-12": [
+      "Removed the page fade-in, which was holding back LCP",
+      "Removed the loading files whose Suspense boundaries hid the LCP elements until a reveal script ran",
+      "Inlined the stylesheet so the critical path is one request deep"
+    ],
+    "how-13": [
+      "Yes: every route was brought to WCAG 2.2 AA",
+      "axe-core reported no violations on every route",
+      "axe-core runs in the tests, and every jsx-a11y lint rule is on"
+    ],
+    "how-14": [
+      "The particle field halts when reduced motion is preferred",
+      "A pause control in the footer stops all motion, whether or not the system setting is on",
+      "Pressed links and buttons keep their size when motion is off"
+    ],
+    "agent-1": [
+      "The routines open PRs he reviews, and never merge or change anything themselves",
+      "A script does what can be decided, and Claude does only the part needing judgement",
+      "Guards after the agent enforce its limits, closing a dependency PR that touches more than package.json and the lockfile or changes its scripts",
+      "Eval suites score each agent's judgement against recorded cases, including real past failures"
+    ],
+    "agent-2": [
+      {
+        "fact": "A step after the agent checks its branch and closes the PR if it touched anything but package.json and the lockfile",
+        "essential": true
+      },
+      "The guard also compares package.json's scripts, so verify itself cannot be weakened",
+      "The rules forbid lowering a threshold or skipping a test; if that is the only way through, it opens no PR and explains why"
+    ],
+    "agent-3": [
+      "A monthly routine applies every patch and minor bump, then runs pnpm verify",
+      "If verify fails, Claude finds the package that broke it, drops it, and ships the rest with the error quoted",
+      "Majors are never applied automatically; they are listed and taken on by name with a separate workflow",
+      "Versions are pinned exactly"
+    ],
+    "agent-4": [
+      "Eval suites score the agent's judgement against fixed, recorded inputs, each case run three times",
+      "Cases include real past failures, such as the 99 then 91 PageSpeed pair",
+      "He found the graders were often harder to get right than the rules they tested",
+      "The evals are not a commit gate because they cost money and are not deterministic"
+    ],
+    "agent-5": [
+      "There is little for an agent to judge in the worker",
+      "A Go major changes the module path, so only patch and minor updates arrive",
+      "With six direct modules, finding which one broke a build is a glance"
+    ],
+    "agent-6": [
+      "It reports the figure as Unconfirmed and publishes nothing",
+      "This happens when the two sittings disagree, or a move is within how far its own runs varied",
+      "It came from a run that published a desktop score of 69 that a re-measure showed as 100"
+    ],
+    "agent-7": [
+      "Nothing merges without review",
+      "CI proves each PR (verify in the site and service; vet, lint, race tests, coverage and govulncheck in the worker)",
+      "In the service a guard closes any dependency PR that changes more than package.json and the lockfile"
+    ]
+  }
+}

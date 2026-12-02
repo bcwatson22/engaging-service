@@ -12,6 +12,7 @@ const required = {
   UPSTASH_VECTOR_REST_URL: 'https://eu1-example-vector.upstash.io',
   UPSTASH_VECTOR_REST_TOKEN: 'vector-token',
   GITHUB_TOKEN: 'github_pat_test',
+  ANTHROPIC_API_KEY: 'sk-ant-test',
 };
 
 const setup =
@@ -66,6 +67,25 @@ describe('validate', () => {
     'GITHUB_TOKEN',
   ])('throws when %s for the ask index is missing', (name) => {
     expect(setup({ [name]: undefined })).toThrow(new RegExp(`${name} —`));
+  });
+
+  it('throws when the Claude key for the ask box is missing', () => {
+    expect(setup({ ANTHROPIC_API_KEY: undefined })).toThrow(
+      /ANTHROPIC_API_KEY —/,
+    );
+  });
+
+  /* So a deploy can never switch answering on by accident. */
+  it('leaves the ask box off unless told otherwise', () => {
+    expect(setup()().ASK_ENABLED).toBe(false);
+  });
+
+  it('switches the ask box on when ASK_ENABLED is "true"', () => {
+    expect(setup({ ASK_ENABLED: 'true' })().ASK_ENABLED).toBe(true);
+  });
+
+  it('throws when ASK_ENABLED is anything but true or false', () => {
+    expect(setup({ ASK_ENABLED: 'yes' })).toThrow(/ASK_ENABLED —/);
   });
 
   it('labels a root-level failure when the config is not an object', () => {

@@ -7,6 +7,7 @@ import {
   lockKey,
   lockSeconds,
   releaseScript,
+  versionKey,
 } from './run.store.ts';
 import type { Run } from './sync.ts';
 
@@ -31,15 +32,16 @@ const setup = async ({ setReply = 'OK' as string | null } = {}) => {
   const evalScript = vi
     .fn<(...args: unknown[]) => Promise<number>>()
     .mockResolvedValue(1);
+  const incr = vi.fn<(key: string) => Promise<number>>().mockResolvedValue(2);
 
   const module = await Test.createTestingModule({
     providers: [
-      { provide: redisClient, useValue: { set, eval: evalScript } },
+      { provide: redisClient, useValue: { set, eval: evalScript, incr } },
       RunStore,
     ],
   }).compile();
 
-  return { store: module.get(RunStore), set, evalScript };
+  return { store: module.get(RunStore), set, evalScript, incr };
 };
 
 describe('RunStore', () => {
@@ -93,5 +95,14 @@ describe('RunStore', () => {
     await store.record(run);
 
     expect(set).toHaveBeenNthCalledWith(1, lastKey, JSON.stringify(run));
+  });
+
+  /* So cached answers built from the old corpus stop being served. */
+  it('moves the index on to a new version', async () => {
+    const { store, incr } = await setup();
+
+    await store.bumpVersion();
+
+    expect(incr).toHaveBeenNthCalledWith(1, versionKey);
   });
 });

@@ -94,7 +94,10 @@
         "cv:skills",
         "cv:absurd/senior-front-end-developer-2018-09",
         "doc:engaging-service/README.md#nestjs",
-        "doc:engaging-worker/README.md#go"
+        "doc:engaging-worker/README.md#go",
+        "doc:engaging-service/README.md#the-contact-endpoint",
+        "pr:engaging-service#52",
+        "pr:engaging-service#54"
       ],
       "split": "dev"
     },
@@ -111,7 +114,10 @@
       "question": "Has Billy used AI tools at work?",
       "expected": [
         "cv:pets-at-home/principal-product-engineer-2024-10",
-        "cv:profile"
+        "cv:profile",
+        "doc:engaging/README.md#maintenance",
+        "pr:engaging-service#54",
+        "pr:engaging#125"
       ],
       "split": "dev"
     },
