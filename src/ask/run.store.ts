@@ -7,6 +7,10 @@ import type { Run } from './sync.ts';
 const lockKey = 'ask-index:lock';
 const lastKey = 'ask-index:last';
 
+/* Bumped whenever a run changes the corpus, so cached answers built from the
+   old one stop being served (see answer-cache.store.ts). */
+const versionKey = 'ask-index:version';
+
 /* Longer than a full run takes (seven sources and about 300 upserts, well
    under a minute), so the lock outlives any real run; short enough that a
    run killed mid-way by a deploy does not block the next for long. */
@@ -46,6 +50,12 @@ export class RunStore {
   async record(run: Run): Promise<void> {
     await this.client.set(lastKey, JSON.stringify(run));
   }
+
+  /* One command, and only on a run that changed something: a quiet nightly
+     run leaves the cached answers valid. */
+  async bumpVersion(): Promise<void> {
+    await this.client.incr(versionKey);
+  }
 }
 
-export { lastKey, lockKey, lockSeconds, releaseScript };
+export { lastKey, lockKey, lockSeconds, releaseScript, versionKey };

@@ -50,6 +50,20 @@ const envSchema = z.object({
      service's own, since unauthenticated calls share 60 an hour per IP with
      whatever else leaves Fly from the same address. */
   GITHUB_TOKEN: z.string().min(1),
+
+  /* Claude, for POST /ask. The key lives in its own Console workspace,
+     backed by prepaid credits with auto-reload off, so the balance is the
+     hard backstop behind the service's own daily cap. */
+  ANTHROPIC_API_KEY: z.string().min(1),
+
+  /* The ask box's kill switch, off unless set to "true". Flipping it with
+     `fly secrets set ASK_ENABLED=false` restarts the machine in seconds with
+     no CI deploy; while off, POST /ask answers "disabled" and calls nothing.
+     Off by default so a deploy can never switch answering on by accident. */
+  ASK_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
 });
 
 type Env = z.infer<typeof envSchema>;

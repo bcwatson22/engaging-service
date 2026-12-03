@@ -69,6 +69,7 @@ const setup = async ({
     .mockImplementation(async () => locks.shift() ?? true);
   const release = vi.fn<(runId: string) => Promise<void>>().mockResolvedValue();
   const record = vi.fn<(run: Run) => Promise<void>>().mockResolvedValue();
+  const bumpVersion = vi.fn<() => Promise<void>>().mockResolvedValue();
   const index: IndexClient = {
     range: vi.fn<IndexClient['range']>(),
     upsert: vi.fn<IndexClient['upsert']>(),
@@ -88,7 +89,10 @@ const setup = async ({
     providers: [
       AskIndexService,
       { provide: vectorIndex, useValue: index },
-      { provide: RunStore, useValue: { acquire, release, record } },
+      {
+        provide: RunStore,
+        useValue: { acquire, release, record, bumpVersion },
+      },
       {
         provide: ConfigService,
         useValue: { get: (key: keyof typeof config) => config[key] },
@@ -101,6 +105,7 @@ const setup = async ({
     acquire,
     release,
     record,
+    bumpVersion,
     index,
   };
 };
@@ -151,6 +156,30 @@ describe('AskIndexService', () => {
         force: true,
       });
     });
+
+    it('leaves cached answers alone after a run that changed nothing', async () => {
+      const { service, bumpVersion } = await setup();
+
+      await service.reindex();
+
+      expect(bumpVersion).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['upserted', { upserted: 1 }],
+      ['deleted', { deleted: 1 }],
+    ])(
+      'moves the index on a version after a run that %s a chunk',
+      async (_label, overrides) => {
+        const { service, bumpVersion } = await setup({
+          outcomes: [run(overrides)],
+        });
+
+        await service.reindex();
+
+        expect(bumpVersion).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it('keeps a record of the run', async () => {
       const { service, record } = await setup();

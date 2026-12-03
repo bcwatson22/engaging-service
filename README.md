@@ -3,7 +3,7 @@
 [![CI](https://github.com/bcwatson22/engaging-service/actions/workflows/ci.yml/badge.svg)](https://github.com/bcwatson22/engaging-service/actions/workflows/ci.yml)
 ![Coverage 100%](https://img.shields.io/badge/coverage-100%25-2EBB4F?labelColor=343B42)
 
-Request-time tier for [engaging.engineering](https://www.engaging.engineering) — a [NestJS](https://nestjs.com/) app that owns the things a person waits on: a contact endpoint, a status page, and two checks that catch the site drifting from what it publishes. It used to render the site's PDF and splash screens too; that half now lives in [engaging-worker](https://github.com/bcwatson22/engaging-worker), and this container no longer carries a browser. The site itself lives in [engaging](https://github.com/bcwatson22/engaging).
+The back end for [engaging.engineering](https://www.engaging.engineering): a [NestJS](https://nestjs.com/) app that owns the things a person waits on. That's a contact endpoint, an "Ask about my work" box that answers questions with retrieval-augmented generation (RAG), a status page, and two checks that catch the site drifting from what it publishes. It used to render the site's PDF and splash screens too; that half now lives in [engaging-worker](https://github.com/bcwatson22/engaging-worker), and this container no longer carries a browser. The site itself lives in [engaging](https://github.com/bcwatson22/engaging).
 
 ## Stack
 
@@ -279,6 +279,8 @@ the site or the worker, not an upgrade, and the PR should say so.
 | ----------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
 | `POST /webhooks/hygraph`      | A CMS publish | Verifies `gcms-signature`. Queues every artifact, each waiting for its own content to change. |
 | `POST /contact`               | A visitor     | The site's contact form. CORS-locked to `SITE_URL`. See below.                                |
+| `POST /ask`                   | A visitor     | Answers a question about Billy's work as a stream of text and citations. See below.           |
+| `POST /ask/reindex`           | You, by hand  | Guarded by `x-render-secret`. Rebuilds the ask box's index now rather than at 03:40 UTC.      |
 | `POST /render/cv-pdf`         | You, by hand  | Guarded by `x-render-secret`. Forces a render, skipping the content check.                    |
 | `POST /render/startup-images` | You, by hand  | As above, for the 22 PWA splash screens.                                                      |
 | `POST /integrity`             | A site deploy | Guarded by `x-render-secret`. Runs the integrity check now; queues only what has drifted.     |
@@ -457,3 +459,51 @@ Pages stay prerendered and webhook-revalidated, so nothing anybody reads passes
 through here. And the contact form is an enhancement over a capability the site
 already had — the CV carries a `mailto:` and a `tel:` link. If this service is
 down, the form falls back to that link rather than showing an error.
+
+## Ask about my work
+
+The site's home page has a box that answers questions about Billy's work: what
+he has led, how this system was built, how he works with agents. It is
+retrieval-augmented generation (RAG). A question first retrieves the passages
+most like it from a corpus of his public work, and Claude then answers from
+those passages alone, citing each one, so every claim links to where it came
+from.
+
+**The corpus** is the live CV page, the READMEs of the three repositories and
+the descriptions of their merged pull requests: nothing a visitor couldn't read
+already. It is split at headings and CV roles, embedded into an
+[Upstash Vector](https://upstash.com/docs/vector) index, and rebuilt every night
+at 03:40 UTC, with the CV refreshed again after each CMS publish. Only chunks whose text changed are
+embedded again, so a quiet night costs a handful of reads.
+
+**Retrieval** takes the 15 closest chunks from 100 candidates. Both numbers were
+measured rather than picked: Upstash's search is approximate, and asked for only a
+few results it missed the best match for some questions that it ranked first
+when asked for more. 43 questions with hand-checked sources, about a quarter of
+them held out from tuning, score every change. That eval makes one vector query a
+question and no model calls, so it runs free.
+
+**Generation** passes the chunks to Claude as search results with citations
+switched on, and streams the answer to the page as text and citations. The
+prompt treats both the question and the sources as content to read, never as
+instructions, and the service passes on only links to the site or these
+repositories.
+
+**Protections**, because the endpoint is public and every answer costs money:
+
+- Each address gets 8 questions an hour and 20 a day, with a ceiling of 10 a
+  minute across everyone and 4 answers at once.
+- A daily spend cap of $1.50. Each answer reserves its worst-case cost before
+  Claude is called and settles the real cost afterwards, so concurrent answers
+  can't overshoot it together.
+- A switch that turns the box off without a deploy.
+- Questions are never stored or logged, only counts. The one exception is the
+  example questions the site offers as buttons: their answers are cached until
+  the corpus next changes, since they're the same every time.
+
+**The answers are evaluated too.** Every eval question is answered, then
+checked twice. Code checks that the answer finished, cited a right source, and
+stayed short and free of links. A second model judges it against key facts
+Billy wrote for each question, and flags any claim the sources don't support.
+The judge was itself calibrated against Billy's own verdicts before its scores
+were trusted. The same run compares models on quality, cost and speed.

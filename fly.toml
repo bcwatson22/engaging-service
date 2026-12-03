@@ -37,6 +37,18 @@ auto_stop_machines = "stop"
 auto_start_machines = true
 min_machines_running = 1
 
+# Set explicitly now that POST /ask holds a request open for many seconds
+# while an answer streams. Counted in requests rather than connections, so a
+# browser keeping one connection alive for several fetches counts each.
+# These are Fly's defaults, written down so a change shows up in a diff: the
+# real limit on answers is the service's own, four at a time (maxConcurrent in
+# src/ask/ask.service.ts), which leaves this headroom for the contact form,
+# /status and the webhooks while answers stream.
+[http_service.concurrency]
+type = "requests"
+soft_limit = 20
+hard_limit = 25
+
 [[http_service.checks]]
 interval = "30s"
 timeout = "5s"

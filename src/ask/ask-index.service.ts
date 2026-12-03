@@ -89,6 +89,8 @@ export class AskIndexService implements OnModuleDestroy {
 
       await this.runs.record(run);
 
+      if (run.upserted + run.deleted > 0) await this.runs.bumpVersion();
+
       /* Counts only; a failed source's reason is in the corpus, and is the
          one thing worth a warning. */
       for (const source of corpus.sources)
