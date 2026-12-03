@@ -1,7 +1,7 @@
 {
   "reviewed": {
     "by": "Billy",
-    "on": "2026-11-30"
+    "on": "2026-12-03"
   },
   "questions": [
     {
@@ -345,9 +345,45 @@
       "id": "agent-8",
       "group": "agent-workflow",
       "question": "What runs automatically after an agent edits a file?",
-      "expected": [],
-      "split": "dev",
-      "claudeOnly": true
+      "expected": ["doc:engaging/README.md#working-with-agents"],
+      "split": "dev"
+    },
+    {
+      "id": "agent-9",
+      "group": "agent-workflow",
+      "question": "What does Billy's Claude Code setup look like?",
+      "expected": [
+        "doc:engaging/README.md#working-with-agents",
+        "pr:engaging#126"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agent-10",
+      "group": "agent-workflow",
+      "question": "Do his Claude Code skills actually make a difference?",
+      "expected": [
+        "doc:engaging/README.md#working-with-agents",
+        "pr:engaging#126"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "agent-11",
+      "group": "agent-workflow",
+      "question": "Can the agents change anything in production?",
+      "expected": [
+        "doc:engaging/README.md#working-with-agents",
+        "pr:engaging#126"
+      ],
+      "split": "held-out"
+    },
+    {
+      "id": "agent-12",
+      "group": "agent-workflow",
+      "question": "Did Billy write this site himself, or did AI write it?",
+      "expected": ["doc:engaging/README.md#working-with-agents"],
+      "split": "dev"
     },
     {
       "id": "none-1",

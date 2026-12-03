@@ -1,7 +1,7 @@
 {
   "reviewed": {
     "by": "Billy",
-    "on": "2026-12-01"
+    "on": "2026-12-03"
   },
   "facts": {
     "exp-1": [
@@ -194,6 +194,53 @@
       "Nothing merges without review",
       "CI proves each PR (verify in the site and service; vet, lint, race tests, coverage and govulncheck in the worker)",
       "In the service a guard closes any dependency PR that changes more than package.json and the lockfile"
+    ],
+    "agent-8": [
+      {
+        "fact": "After every edit, the file is lint-fixed and formatted, and an error the linter cannot fix goes straight back to the agent",
+        "essential": true
+      },
+      "Before the agent may finish, the repo's full verify runs (lint, format, types, every test at 100% coverage, and the build) if anything changed since the last green run",
+      "A failure sends the agent back to fix it once, and a second failure is shown to the person instead of looping"
+    ],
+    "agent-9": [
+      {
+        "fact": "Billy built the site by hand; Claude Code came in recently, for the maintenance routines and some newer work, in sessions he steers and reviews",
+        "essential": true
+      },
+      {
+        "fact": "Hooks lint-fix and format each edited file, and run the full verify before the agent may finish",
+        "essential": true
+      },
+      "Three shared skills: commit, unit-test and contract-change",
+      "A CLAUDE.md per repo, and one above the three with the contracts between them and the order to deploy a change",
+      "Sessions can read the running system (Vercel, Fly, Upstash, GitHub) but cannot merge, deploy, trigger workflows or touch secrets",
+      "The idea behind it: an agent's report that something works is not evidence, so something other than the agent checks"
+    ],
+    "agent-10": [
+      {
+        "fact": "Each skill has an eval that runs the same task with and without it, three times each",
+        "essential": true
+      },
+      "The commit message scored 1.00 with the skill and 0.71 without",
+      "The component test scored 1.00 with the skill and between 0 and 0.29 without",
+      "A skill is only kept if it changes the output"
+    ],
+    "agent-11": [
+      {
+        "fact": "No: sessions can read the running system, but merging, deploying, triggering workflows and touching secrets are denied outright",
+        "essential": true
+      },
+      "The connected tools are Vercel, Fly, Upstash and GitHub, so a failed render can be traced through deploy, queue and worker logs",
+      "Anything that changes infrastructure is denied or asks first"
+    ],
+    "agent-12": [
+      {
+        "fact": "He built the site by hand",
+        "essential": true
+      },
+      "Claude Code came in recently, for the maintenance routines and some of the newer work across the three repos",
+      "Those sessions are ones he steers and reviews, with checks after the agent rather than trust in its report"
     ]
   }
 }
