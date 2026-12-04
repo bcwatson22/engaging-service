@@ -1,7 +1,7 @@
 {
   "reviewed": {
     "by": "Billy",
-    "on": "2026-12-03"
+    "on": "2026-12-04"
   },
   "facts": {
     "exp-1": [
@@ -204,10 +204,7 @@
       "A failure sends the agent back to fix it once, and a second failure is shown to the person instead of looping"
     ],
     "agent-9": [
-      {
-        "fact": "Billy built the site by hand; Claude Code came in recently, for the maintenance routines and some newer work, in sessions he steers and reviews",
-        "essential": true
-      },
+      "Billy built the site by hand; Claude Code came in recently, for the maintenance routines and some newer work, in sessions he steers and reviews",
       {
         "fact": "Hooks lint-fix and format each edited file, and run the full verify before the agent may finish",
         "essential": true
