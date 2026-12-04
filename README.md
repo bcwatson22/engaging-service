@@ -3,7 +3,7 @@
 [![CI](https://github.com/bcwatson22/engaging-service/actions/workflows/ci.yml/badge.svg)](https://github.com/bcwatson22/engaging-service/actions/workflows/ci.yml)
 ![Coverage 100%](https://img.shields.io/badge/coverage-100%25-2EBB4F?labelColor=343B42)
 
-The back end for [engaging.engineering](https://www.engaging.engineering): a [NestJS](https://nestjs.com/) app that owns the things a person waits on. That's a contact endpoint, an "Ask about my work" box that answers questions with retrieval-augmented generation (RAG), a status page, and two checks that catch the site drifting from what it publishes. It used to render the site's PDF and splash screens too; that half now lives in [engaging-worker](https://github.com/bcwatson22/engaging-worker), and this container no longer carries a browser. The site itself lives in [engaging](https://github.com/bcwatson22/engaging).
+The back end for [engaging.engineering](https://www.engaging.engineering), which Billy built in [NestJS](https://nestjs.com/): the app that owns the things a person waits on. That's a contact endpoint, an "Ask about my work" box that answers questions with retrieval-augmented generation (RAG) over his CV, READMEs and pull requests, a status page, and two checks that catch the site drifting from what it publishes. It used to render the site's PDF and splash screens too; that half now lives in [engaging-worker](https://github.com/bcwatson22/engaging-worker), and this container no longer carries a browser. The site itself lives in [engaging](https://github.com/bcwatson22/engaging).
 
 ## Stack
 
@@ -462,9 +462,10 @@ down, the form falls back to that link rather than showing an error.
 
 ## Ask about my work
 
-The site's home page has a box that answers questions about Billy's work: what
-he has led, how this system was built, how he works with agents. It is
-retrieval-augmented generation (RAG). A question first retrieves the passages
+The newest part of this back end is a box on the site's home page that answers
+questions about Billy's work: what he has led, how this system was built, how he
+works with agents. Billy built it as retrieval-augmented generation (RAG), in
+this NestJS service. A question first retrieves the passages
 most like it from a corpus of his public work, and Claude then answers from
 those passages alone, citing each one, so every claim links to where it came
 from.
