@@ -97,7 +97,10 @@
         "doc:engaging-worker/README.md#go",
         "doc:engaging-service/README.md#the-contact-endpoint",
         "pr:engaging-service#52",
-        "pr:engaging-service#54"
+        "pr:engaging-service#54",
+        "doc:engaging-service/README.md#engaging-service",
+        "doc:engaging-service/README.md#ask-about-my-work",
+        "pr:engaging-service#55"
       ],
       "split": "dev"
     },
@@ -117,7 +120,10 @@
         "cv:profile",
         "doc:engaging/README.md#maintenance",
         "pr:engaging-service#54",
-        "pr:engaging#125"
+        "pr:engaging#125",
+        "doc:engaging/README.md#working-with-agents",
+        "doc:engaging-service/README.md#ask-about-my-work",
+        "pr:engaging-service#55"
       ],
       "split": "dev"
     },
@@ -289,7 +295,8 @@
       "expected": [
         "pr:engaging#65",
         "pr:engaging#89",
-        "doc:engaging-service/README.md#maintenance"
+        "doc:engaging-service/README.md#maintenance",
+        "doc:engaging/README.md#working-with-agents"
       ],
       "split": "dev"
     },
