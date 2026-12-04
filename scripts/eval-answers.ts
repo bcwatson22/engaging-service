@@ -34,7 +34,12 @@ import type { Metadata } from '../src/ask/sync.ts';
    accident.
 
    Run: pnpm eval:answers --models opus,sonnet,haiku [--judge opus]
-                          [--split dev|held-out|all] [--limit 10] [--confirm]
+                          [--split dev|held-out|all] [--limit 10]
+                          [--ids exp-9,agent-2] [--namespace exp-name]
+                          [--confirm]
+   --ids picks questions by id, whatever their split. --namespace retrieves
+   from an experiment's namespace rather than the live index, to see whether
+   a change to the corpus changes the answers before it is merged.
    Writes every answer and verdict as JSON, plus a review sheet for checking
    the judge by hand, to the temp directory (or --out <dir>).
 
@@ -142,11 +147,17 @@ const only = argument('only')
 const models = (argument('models') ?? 'opus').split(',').map(modelOf);
 const split = argument('split') ?? 'dev';
 const limit = Number(argument('limit') ?? Infinity);
+const ids = argument('ids')?.split(',');
+const namespace = argument('namespace');
 
 const questions: Question[] = previous
   ? []
   : file.questions
-      .filter((question) => split === 'all' || question.split === split)
+      .filter((question) =>
+        ids
+          ? ids.includes(question.id)
+          : split === 'all' || question.split === split,
+      )
       .slice(0, limit);
 
 const regrading = previous
@@ -164,7 +175,7 @@ const estimate = previous
 console.log(
   previous
     ? `\nRe-grading ${regrading.length} answers, judged by ${judge}: about $${estimate.toFixed(2)}`
-    : `\n${questions.length} questions (${split}) x ${models.join(', ')}, judged by ${judge}: about $${estimate.toFixed(2)}`,
+    : `\n${questions.length} questions (${ids ? ids.join(', ') : split}) x ${models.join(', ')}, judged by ${judge}${namespace ? `, from ${namespace}` : ''}: about $${estimate.toFixed(2)}`,
 );
 
 if (!process.argv.includes('--confirm')) {
@@ -176,6 +187,7 @@ const index = new Index<Metadata>({
   url: env('UPSTASH_VECTOR_REST_URL'),
   token: env('UPSTASH_VECTOR_REST_TOKEN'),
 });
+const target = namespace ? index.namespace(namespace) : index;
 const claude = new Anthropic({ apiKey: env('ANTHROPIC_API_KEY') });
 
 /* Retrieved once per question and shared by every model, so the models are
@@ -186,7 +198,7 @@ for (const id of new Set([
   ...questions.map((question) => question.id),
   ...regrading.map((row) => row.id),
 ]))
-  hitsFor[id] ??= await retrieve(index, questionFor.get(id)?.question ?? '', {
+  hitsFor[id] ??= await retrieve(target, questionFor.get(id)?.question ?? '', {
     withText: true,
   });
 
