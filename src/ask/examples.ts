@@ -7,14 +7,14 @@
    their answers are generated afresh each time. See the contracts table in
    the system CLAUDE.md. */
 const exampleQuestions = [
-  { id: 'led-teams', question: 'Has Billy led teams? How big were they?' },
+  { id: 'team-sizes', question: 'How big are the teams Billy has led?' },
   { id: 'pets-at-home', question: 'What did Billy do at Pets at Home?' },
-  { id: 'cv-pdf', question: 'How does the CV PDF get rendered?' },
-  { id: 'go-worker', question: 'Why is there a separate Go worker?' },
   {
-    id: 'ai-agents',
-    question: 'How does Billy use AI agents without trusting them blindly?',
+    id: 'agent-guardrails',
+    question: 'How does Billy put guardrails on AI coding agents?',
   },
+  { id: 'tech-stack', question: "What's Billy's main tech stack?" },
+  { id: 'cv-pdf', question: "How does this site's CV PDF get rendered?" },
 ] as const;
 
 type Example = (typeof exampleQuestions)[number];
