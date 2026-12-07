@@ -70,7 +70,7 @@ const answerOf = (
     return { usage, stop_reason: stopReason } as Anthropic.Message;
   };
 
-const example = 'Why is there a separate Go worker?';
+const example = "How does this site's CV PDF get rendered?";
 
 const setup = async ({
   enabled = true,
@@ -473,7 +473,7 @@ describe('AskService', () => {
 
       await service.prepare(example, address, signal);
 
-      expect(cacheLookup).toHaveBeenNthCalledWith(1, 'go-worker');
+      expect(cacheLookup).toHaveBeenNthCalledWith(1, 'cv-pdf');
     });
 
     it('stores a fresh answer as one piece of text, its citations and done', async () => {
@@ -482,7 +482,7 @@ describe('AskService', () => {
 
       if (prepared.ok) await drain(prepared.events);
 
-      expect(cacheStore).toHaveBeenNthCalledWith(1, 'go-worker', '7', streamed);
+      expect(cacheStore).toHaveBeenNthCalledWith(1, 'cv-pdf', '7', streamed);
     });
 
     it('joins the streamed pieces of text into one', async () => {

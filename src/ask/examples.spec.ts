@@ -2,22 +2,22 @@ import { exampleFor, exampleQuestions, normalise } from './examples.ts';
 
 describe('exampleFor', () => {
   it('finds an example question by its exact text', () => {
-    expect(exampleFor('Why is there a separate Go worker?')?.id).toBe(
-      'go-worker',
+    expect(exampleFor("How does this site's CV PDF get rendered?")?.id).toBe(
+      'cv-pdf',
     );
   });
 
   it.each([
-    ['in another case', 'why is there a separate go worker?'],
-    ['with extra spaces', '  Why is there  a separate Go worker?  '],
-    ['without its question mark', 'Why is there a separate Go worker'],
+    ['in another case', "how does this site's cv pdf get rendered?"],
+    ['with extra spaces', "  How does this site's  CV PDF get rendered?  "],
+    ['without its question mark', "How does this site's CV PDF get rendered"],
   ])('still finds it %s', (_label, question) => {
-    expect(exampleFor(question)?.id).toBe('go-worker');
+    expect(exampleFor(question)?.id).toBe('cv-pdf');
   });
 
   /* Only Billy's own fixed text is ever cached. */
   it('finds nothing for a question that is merely similar', () => {
-    expect(exampleFor('Why did Billy write the worker in Go?')).toBeUndefined();
+    expect(exampleFor('How is the CV PDF made?')).toBeUndefined();
   });
 });
 
