@@ -31,6 +31,9 @@ type Qualification = {
 type Cv = {
   summary: string[];
   location?: string;
+  /* The CV's "AI experience" paragraphs, kept apart from the summary so a
+     question about AI finds them as a chunk of their own. */
+  aiExperience: string[];
   roles: Role[];
   skills: string[];
   qualifications: Qualification[];

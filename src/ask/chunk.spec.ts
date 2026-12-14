@@ -56,6 +56,10 @@ const cv = (overrides: Partial<Cv> = {}): CvItem => ({
   cv: {
     summary: ['Creative, full-stack Product Engineer.'],
     location: 'Sheffield, South Yorkshire',
+    aiExperience: [
+      `I've moved my AI use from assistance to agents.`,
+      `I'm now applying that to user-facing AI.`,
+    ],
     roles: [role()],
     skills: ['Next, Node, React Native and TypeScript.'],
     qualifications: [
@@ -194,13 +198,24 @@ describe('chunkItem', () => {
   });
 
   describe('the CV', () => {
-    it('becomes a chunk each for the profile, every role, skills and qualifications', () => {
+    it('becomes a chunk each for the profile, every role, skills, qualifications and AI experience', () => {
       expect(chunkItem(cv()).map(({ sourceKey }) => sourceKey)).toEqual([
         'cv:profile',
         'cv:pets-at-home/principal-product-engineer-2024-10',
         'cv:skills',
         'cv:qualifications',
+        'cv:ai-experience',
       ]);
+    });
+
+    it('keeps the AI experience paragraphs together under their own title', () => {
+      expect(chunkItem(cv())[4]).toMatchObject({
+        title: 'CV: AI experience',
+        text:
+          `Billy Watson, CV: AI experience\n\n` +
+          `I've moved my AI use from assistance to agents.\n\n` +
+          `I'm now applying that to user-facing AI.`,
+      });
     });
 
     /* A bullet about "15 engineers" is useless to a question about Pets at
@@ -282,6 +297,7 @@ describe('chunkItem', () => {
           cv({
             summary: [],
             location: undefined,
+            aiExperience: [],
             skills: [],
             qualifications: [],
           }),

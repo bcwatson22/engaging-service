@@ -133,7 +133,13 @@ describe('scanItem', () => {
     const cv: CvItem = {
       kind: 'cv',
       key: 'cv',
-      cv: { summary: [], roles: [], skills: [], qualifications: [] },
+      cv: {
+        summary: [],
+        aiExperience: [],
+        roles: [],
+        skills: [],
+        qualifications: [],
+      },
       url: 'https://www.engaging.engineering/cv',
       fetchedAt: '2026-11-30T10:00:00.000Z',
     };

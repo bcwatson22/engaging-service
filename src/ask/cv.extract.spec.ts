@@ -14,9 +14,10 @@ const page = ({
   company = '<header class="company"><h3>Plusnet</h3><p>Sheffield</p></header>',
   role = '<div class="role"><h4>Front End Developer</h4><p class="italic"><time dateTime="2016-05-01">May 2016</time></p><p class="capacity">Permanent</p><ul class="bullets"><li><span aria-hidden="true">Bullet</span>Built things</li></ul></div>',
   completion = '$RC("B:1","S:1")',
+  roleHeading = 'Experience',
 } = {}) =>
   `<html><body><main>${header}<div class="sections">` +
-  `${sections}<div><h2 class="divider">Experience: <span aria-hidden="true">Divider</span></h2></div>` +
+  `${sections}<div><h2 class="divider">${roleHeading}: <span aria-hidden="true">Divider</span></h2></div>` +
   `<article class="section"><section class="gig"><template id="B:1"></template>${role}</section></article>` +
   `</div></main><div hidden id="S:1">${company}</div>` +
   `<script>${completion}</script></body></html>`;
@@ -66,6 +67,31 @@ describe('extractCv', () => {
       paragraphs: 2,
       location: 'Sheffield, South Yorkshire',
     });
+  });
+
+  /* The site renames "Experience" to "Employment", and this service deploys
+     first, so it has to read the page from before and after the rename. */
+  it.each([{ heading: 'Employment' }, { heading: 'Experience' }])(
+    'reads the roles under $heading',
+    ({ heading }) => {
+      expect(setup(page({ roleHeading: heading })).roles).toHaveLength(1);
+    },
+  );
+
+  it('reads the AI experience paragraphs', () => {
+    expect(
+      setup(
+        page({
+          sections:
+            '<div><h2 class="divider">AI experience: <span aria-hidden="true">Divider</span></h2></div>' +
+            '<article class="section"><p>From assistance to agents.</p><p></p><p>User-facing AI.</p></article>',
+        }),
+      ).aiExperience,
+    ).toEqual(['From assistance to agents.', 'User-facing AI.']);
+  });
+
+  it('reads no AI experience from a page without the section', () => {
+    expect(setup().aiExperience).toEqual([]);
   });
 
   it('reads the skills', () => {

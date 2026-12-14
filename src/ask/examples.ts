@@ -9,10 +9,7 @@
 const exampleQuestions = [
   { id: 'team-sizes', question: 'How big are the teams Billy has led?' },
   { id: 'pets-at-home', question: 'What did Billy do at Pets at Home?' },
-  {
-    id: 'agent-guardrails',
-    question: 'How does Billy put guardrails on AI coding agents?',
-  },
+  { id: 'ai-experience', question: 'What AI experience does Billy have?' },
   { id: 'tech-stack', question: "What's Billy's main tech stack?" },
   { id: 'cv-pdf', question: "How does this site's CV PDF get rendered?" },
 ] as const;
