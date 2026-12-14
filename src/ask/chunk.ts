@@ -215,6 +215,9 @@ const cvChunks = (
         )
         .join('\n'),
     ]),
+    ...draft('cv:ai-experience', 'AI experience', [
+      cv.aiExperience.join('\n\n'),
+    ]),
   ];
 };
 

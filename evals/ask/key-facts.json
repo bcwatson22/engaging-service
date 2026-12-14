@@ -81,6 +81,25 @@
       "Next, Node, React Native and TypeScript are his usual stack",
       "He prefers the right tool for the job over the familiar one"
     ],
+    "exp-14": [
+      {
+        "fact": "He has moved his AI use from assistance to agents, on the principle that the model proposes and something that isn't a model checks",
+        "essential": true
+      },
+      "Hooks hold Claude Code to the same quality checks as CI",
+      "Skills are kept only where they measurably help",
+      "A headless dependency agent opens monthly PRs behind a guard that closes any that stray",
+      {
+        "fact": "Evals cover his agents' judgement",
+        "essential": true
+      },
+      {
+        "fact": "His portfolio's 'Ask about my work' box uses retrieval-augmented generation over his CV and repos, answering only from what it finds and citing each source",
+        "essential": true
+      },
+      "The answers are held to their sources by an eval suite",
+      "It streams into an accessible, server-rendered interface"
+    ],
     "how-1": [
       "Each figure is a median of three runs after a discarded warm-up run",
       "The site is measured in two sittings with a gap, and nothing is published if they disagree",

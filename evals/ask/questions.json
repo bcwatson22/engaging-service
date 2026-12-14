@@ -123,7 +123,8 @@
         "pr:engaging#125",
         "doc:engaging/README.md#working-with-agents",
         "doc:engaging-service/README.md#ask-about-my-work",
-        "pr:engaging-service#55"
+        "pr:engaging-service#55",
+        "cv:ai-experience"
       ],
       "split": "dev"
     },
@@ -143,6 +144,18 @@
       "group": "experience",
       "question": "What's Billy's favourite programming language?",
       "expected": ["cv:skills", "cv:profile"],
+      "split": "dev"
+    },
+    {
+      "id": "exp-14",
+      "group": "experience",
+      "question": "What AI experience does Billy have?",
+      "expected": [
+        "cv:ai-experience",
+        "doc:engaging/README.md#working-with-agents",
+        "doc:engaging/README.md#maintenance",
+        "doc:engaging-service/README.md#ask-about-my-work"
+      ],
       "split": "dev"
     },
     {

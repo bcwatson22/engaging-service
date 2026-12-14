@@ -108,6 +108,12 @@ const splice = (document: ParentNode): void => {
   }
 };
 
+/* The heading the roles sit under. The site renamed it from "Experience" to
+   "Employment" when the "AI experience" section went in above it; both are
+   read so this service can deploy before the site does, and a page from
+   either side of the rename still yields its roles. */
+const roleHeadings = new Set(['Employment', 'Experience']);
+
 /* "Experience: Divider" with the aria-hidden word gone is "Experience:". */
 const sectionName = (heading: Element): string =>
   textOf(heading).replace(/:$/, '').trim();
@@ -194,6 +200,7 @@ const extractCv = (html: string): Cv => {
   const header = first(main, tagged('header', 'header'));
   const cv: Cv = {
     summary: header ? all(header, tagged('p')).map(textOf).filter(Boolean) : [],
+    aiExperience: [],
     roles: [],
     skills: [],
     qualifications: [],
@@ -212,7 +219,12 @@ const extractCv = (html: string): Cv => {
       if (location) cv.location = location;
     }
 
-    if (current === 'Experience') cv.roles.push(...rolesIn(element));
+    if (current === 'AI experience')
+      cv.aiExperience.push(
+        ...all(element, tagged('p')).map(textOf).filter(Boolean),
+      );
+
+    if (roleHeadings.has(current)) cv.roles.push(...rolesIn(element));
 
     if (current === 'Skills')
       cv.skills.push(...all(element, tagged('p')).map(textOf).filter(Boolean));
