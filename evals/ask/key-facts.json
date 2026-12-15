@@ -94,8 +94,9 @@
       },
       "In his own sessions, hooks hold Claude Code to CI's quality gates",
       "Skills stay only where they measurably help",
+      "Next up is an MCP server that exposes his services as tools",
       {
-        "fact": "His portfolio's 'Ask about my work' feature uses retrieval-augmented generation over his CV and repos, answering only from what it finds and citing each source",
+        "fact": "His portfolio's 'Ask about my work' feature uses retrieval-augmented generation (RAG) over his CV and repos, answering only from what it finds and citing each source",
         "essential": true
       },
       "The answers are held to their sources by an eval suite",
